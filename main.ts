@@ -13,7 +13,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const LINE =
-  "Sorry — I dreamed this meeting reached a decision, so I woke up to check whether anyone else had got the memo.";
+  "Sorry! I dreamed this meeting finally reached a decision, so I woke up to see if anyone else got the memo.";
 
 // Self-validation against the gate: UTF-8 text, 1-160 characters, one line,
 // and the mechanism pieces that make the joke work must all be present.
@@ -22,9 +22,10 @@ function validate(line: string): void {
   if (chars < 1 || chars > 160) throw new Error(`length ${chars} outside 1..160`);
   if (line.includes('\n') || line.includes('\r')) throw new Error('not a single line');
   if (line.trim() !== line || line.trim().length === 0) throw new Error('blank or padded');
-  for (const piece of ['Sorry', 'dreamed', 'meeting', 'decision', 'woke up', 'memo']) {
+  for (const piece of ['Sorry!', 'dreamed', 'meeting', 'finally', 'decision', 'woke up', 'memo']) {
     if (!line.includes(piece)) throw new Error(`missing mechanism piece: ${piece}`);
   }
+  if (!line.endsWith('memo.')) throw new Error('punch word must close the line');
 }
 
 validate(LINE);
